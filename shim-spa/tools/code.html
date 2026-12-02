@@ -1,0 +1,20 @@
+<!doctype html><html lang="mn"><meta charset="utf-8"><title>Шим — Туршсан код</title><style>body{margin:0;background:#11251f;color:#edf5ed;font:17px "Segoe UI",sans-serif}header{display:flex;justify-content:space-between;background:#234534;padding:18px 6vw}main{margin:25px 6vw}pre{margin:0;background:#172f27;padding:25px;border:1px solid #4b6c5b;border-radius:9px;font:18px/1.48 Consolas,monospace;white-space:pre-wrap}p{color:#aacfba}h1{font-size:36px;margin-bottom:6px}</style><header><b>Шим · Туршсан эх код</b><span id="meta"></span></header><main><h1 id="heading"></h1><p id="path"></p><pre id="code"></pre></main><script type="module">
+const sections = {
+  '26':['2.6 · JSON өгөгдөл ачаалах','nutrition.mjs','export async function loadJson','export function localized'],
+  '27':['2.7 · Дээж хайх, шүүх','nutrition.mjs','export function filterFoods','export function sampleImages'],
+  '28':['2.8 · Дээжийн зураг харах','app.js','function openGallery','$(\'language\').onclick'],
+  '29':['2.9 · Монгол, Англи хэл солих','app.js','$(\'language\').onclick','$(\'search\').onsubmit']
+};
+const section = sections[new URLSearchParams(location.search).get('s')] || sections['26'];
+const [title,file,start,end] = section;
+const result = await fetch('../'+file);
+const text = await result.text();
+const first = text.indexOf(start);
+const last = text.indexOf(end,first+1);
+document.querySelector('#heading').textContent=title;
+document.querySelector('#path').textContent=file+' · '+(text.slice(0,first).split('\n').length)+'–'+(text.slice(0,last).trimEnd().split('\n').length);
+document.querySelector('#code').textContent=text.slice(first,last).trimEnd();
+const account = await fetch('/session.json').then(r=>r.json());
+const tick=()=>document.querySelector('#meta').textContent=account.account+'   ·   '+new Date().toLocaleString('en-GB');
+tick();setInterval(tick,1000);
+</script></html>
